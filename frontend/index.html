@@ -1,0 +1,441 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#20423d">
+  <title>VYBE — Your UHV Companion</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- HEADER -->
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">🪔</div>
+      <div>
+        <h1>VYBE</h1>
+        <p>Your UHV learning companion</p>
+      </div>
+    </div>
+
+    <div class="controls">
+      <select id="language" aria-label="Choose reply language">
+        <option value="English">English</option>
+        <option value="Tamil">தமிழ்</option>
+        <option value="Tanglish">Tanglish</option>
+        <option value="Hindi">हिन्दी</option>
+      </select>
+
+      <button id="voice" type="button" title="Read answers aloud">
+        🔇
+      </button>
+
+      <button id="theme" type="button" title="Toggle theme">
+        🌙
+      </button>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+
+  <main class="app-main">
+
+    <section class="welcome">
+      <div>
+        <span class="eyebrow">UNIVERSAL HUMAN VALUES</span>
+        <h2>
+          Understand yourself.<br>
+          <em>Live in harmony.</em>
+        </h2>
+        <p>
+          Explore human values, thoughts, feelings,
+          relationships and harmony.
+        </p>
+      </div>
+
+      <div class="welcome-icon">✦</div>
+    </section>
+
+    <!-- SUGGESTED TOPICS -->
+
+    <section class="topics" aria-label="Suggested UHV topics">
+
+      <button class="chip" data-q="What is self-exploration?">
+        Self-exploration
+      </button>
+
+      <button class="chip" data-q="Explain Natural Acceptance.">
+        Natural Acceptance
+      </button>
+
+      <button class="chip" data-q="What are desire, thought and expectation?">
+        Thinking & behaviour
+      </button>
+
+      <button class="chip" data-q="What is harmony in relationships?">
+        Relationships
+      </button>
+
+      <button class="chip" data-q="What is Sanskar?">
+        Sanskar
+      </button>
+
+      <button class="chip" data-q="What is the difference between happiness and prosperity?">
+        Happiness & prosperity
+      </button>
+
+    </section>
+
+    <!-- CHAT -->
+
+    <section id="chat" class="chat" aria-live="polite">
+
+      <div class="message bot">
+        <div class="avatar">🪔</div>
+
+        <div class="bubble">
+          Vanakkam! 👋 I'm VYBE, your UHV learning companion.
+          Ask me about human values, self-exploration,
+          relationships and harmony.
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- MESSAGE COMPOSER -->
+
+  <footer class="composer-wrap">
+
+    <div id="status" class="status">
+      <span class="dot"></span>
+      Checking local AI connection...
+    </div>
+
+    <form id="composer" class="composer">
+
+      <textarea
+        id="question"
+        rows="1"
+        maxlength="1500"
+        placeholder="Ask something about UHV..."
+        aria-label="Your question"
+      ></textarea>
+
+      <!-- VOICE INPUT -->
+
+      <button
+        id="voiceInput"
+        class="voice-input"
+        type="button"
+        title="Speak your question"
+        aria-label="Voice input"
+      >
+        🎤
+      </button>
+
+      <!-- SEND -->
+
+      <button
+        id="send"
+        type="submit"
+        aria-label="Send message"
+      >
+        ➤
+      </button>
+
+    </form>
+
+    <div class="footer-note">
+      Your messages are processed locally using Ollama.
+    </div>
+
+  </footer>
+
+  <!-- VYBE PERSONALISATION -->
+
+  <div id="onboarding" class="onboarding-overlay">
+
+    <div class="onboarding-card">
+
+      <div class="onboarding-logo">🪔</div>
+
+      <!-- PROGRESS -->
+
+      <div class="step-progress" id="stepProgress">
+
+        <span class="step-dot active"></span>
+        <span class="step-line"></span>
+        <span class="step-dot"></span>
+        <span class="step-line"></span>
+        <span class="step-dot"></span>
+
+      </div>
+
+      <p class="step-label" id="stepLabel">
+        STEP 1 OF 3
+      </p>
+
+      <!-- STEP 1: WELCOME -->
+
+      <section class="onboarding-step" id="step1">
+
+        <span class="eyebrow">
+          WELCOME TO YOUR UHV SPACE
+        </span>
+
+        <h2>Meet your new learning companion.</h2>
+
+        <p>
+          A little space to understand yourself, explore human values
+          and discover harmony in everyday life.
+        </p>
+
+        <div class="welcome-preview">
+
+          <div class="preview-avatar">✨</div>
+
+          <div>
+            <strong>Your learning journey starts here.</strong>
+            <p>Learn at your own pace, in your own style.</p>
+          </div>
+
+        </div>
+
+        <button
+          id="step1Next"
+          class="start-button"
+          type="button"
+        >
+          Get started →
+        </button>
+
+        <button
+          id="skipOnboarding"
+          class="skip-button"
+          type="button"
+        >
+          Continue as guest
+        </button>
+
+        <p class="privacy-note">
+          Your preferences are saved only in this browser.
+        </p>
+
+      </section>
+
+      <!-- STEP 2: PERSONAL DETAILS -->
+
+      <section class="onboarding-step" id="step2" hidden>
+
+        <span class="eyebrow">
+          LET'S GET TO KNOW YOU
+        </span>
+
+        <h2>Make this space yours.</h2>
+
+        <p>
+          Tell me what to call you and choose a name for your AI buddy.
+        </p>
+
+        <label for="onboardingName">
+          What should I call you?
+        </label>
+
+        <input
+          id="onboardingName"
+          type="text"
+          maxlength="30"
+          placeholder="Enter your name"
+          autocomplete="given-name"
+        >
+
+        <label for="buddyName">
+          Give your AI buddy a name.
+        </label>
+
+        <input
+          id="buddyName"
+          type="text"
+          maxlength="20"
+          placeholder="Example: Vee"
+          value="Vee"
+        >
+
+        <div class="onboarding-actions">
+
+          <button
+            id="step2Back"
+            class="back-button"
+            type="button"
+          >
+            ← Back
+          </button>
+
+          <button
+            id="step2Next"
+            class="start-button"
+            type="button"
+          >
+            Continue →
+          </button>
+
+        </div>
+
+      </section>
+
+      <!-- STEP 3: PREFERENCES -->
+
+      <section class="onboarding-step" id="step3" hidden>
+
+        <span class="eyebrow">
+          MAKE IT YOUR STYLE
+        </span>
+
+        <h2>Choose your companion.</h2>
+
+        <p>
+          Personalise how your AI buddy looks and talks.
+        </p>
+
+        <!-- AVATAR -->
+
+        <label>Choose an avatar</label>
+
+        <div class="avatar-choices" id="avatarChoices">
+
+          <button
+            class="avatar-option selected"
+            type="button"
+            data-avatar="🪔"
+            aria-label="Diya avatar"
+          >🪔</button>
+
+          <button
+            class="avatar-option"
+            type="button"
+            data-avatar="🌿"
+            aria-label="Nature avatar"
+          >🌿</button>
+
+          <button
+            class="avatar-option"
+            type="button"
+            data-avatar="✨"
+            aria-label="Sparkle avatar"
+          >✨</button>
+
+          <button
+            class="avatar-option"
+            type="button"
+            data-avatar="🦉"
+            aria-label="Owl avatar"
+          >🦉</button>
+
+          <button
+            class="avatar-option"
+            type="button"
+            data-avatar="🌸"
+            aria-label="Flower avatar"
+          >🌸</button>
+
+          <button
+            class="avatar-option"
+            type="button"
+            data-avatar="🤖"
+            aria-label="Robot avatar"
+          >🤖</button>
+
+        </div>
+
+        <!-- TALKING STYLE -->
+
+        <label>How should your buddy talk?</label>
+
+        <div class="style-choices" id="styleChoices">
+
+          <button
+            class="style-option selected"
+            type="button"
+            data-style="Friendly"
+          >
+            <span>😊</span>
+            <strong>Friendly</strong>
+            <small>Casual and warm</small>
+          </button>
+
+          <button
+            class="style-option"
+            type="button"
+            data-style="Calm"
+          >
+            <span>🌿</span>
+            <strong>Calm</strong>
+            <small>Simple and peaceful</small>
+          </button>
+
+          <button
+            class="style-option"
+            type="button"
+            data-style="Encouraging"
+          >
+            <span>🌟</span>
+            <strong>Encouraging</strong>
+            <small>Positive and motivating</small>
+          </button>
+
+        </div>
+
+        <!-- LANGUAGE -->
+
+        <label for="onboardingLanguage">
+          Preferred language
+        </label>
+
+        <select id="onboardingLanguage">
+
+          <option value="English">English</option>
+          <option value="Tamil">தமிழ் (Tamil)</option>
+          <option value="Tanglish">Tanglish</option>
+          <option value="Hindi">हिन्दी (Hindi)</option>
+
+        </select>
+
+        <!-- NAVIGATION -->
+
+        <div class="onboarding-actions">
+
+          <button
+            id="step3Back"
+            class="back-button"
+            type="button"
+          >
+            ← Back
+          </button>
+
+          <button
+            id="finishOnboarding"
+            class="start-button"
+            type="button"
+          >
+            Enter VYBE ✨
+          </button>
+
+        </div>
+
+      </section>
+
+    </div>
+
+  </div>
+
+  <!-- JAVASCRIPT -->
+
+  <script src="app.js"></script>
+
+</body>
+</html>

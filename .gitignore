@@ -1,0 +1,11 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.env
+
+# Generated RAG index
+backend/data/
+
+# VS Code
+.vscode/
