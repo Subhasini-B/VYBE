@@ -1,6 +1,20 @@
-# UHV AI Chatbot — Uvi
+# VYBE – UHV AI Chatbot (Uvi)
 
 A local, UHV-focused RAG chatbot using Ollama, FastAPI, vector embeddings and a simple web UI.
+
+## About VYBE
+
+VYBE is a multilingual AI chatbot designed to help students understand Universal Human Values (UHV) through AI-powered question answering and knowledge retrieval.
+
+## Features
+
+- Multilingual interaction
+- UHV-focused responses
+- Retrieval-Augmented Generation (RAG)
+- Ollama local LLM integration
+- BGE-M3 multilingual embeddings
+- FastAPI backend
+- Custom web interface
 
 ## 1. Prerequisites
 
@@ -35,7 +49,7 @@ ollama list
 
 ## 4. Create a Python virtual environment
 
-Open **Terminal → New Terminal** in VS Code. Make sure the terminal is in the project root (`UHV-AI-Chatbot`).
+Open **Terminal → New Terminal** in VS Code. Make sure the terminal is in the project root.
 
 Windows PowerShell:
 
@@ -44,7 +58,7 @@ py -m venv .venv
 .\.venv\Scripts\Activate.ps1
 ```
 
-If PowerShell blocks activation, run this once in that terminal:
+If PowerShell blocks activation, run:
 
 ```powershell
 Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
@@ -59,19 +73,17 @@ pip install -r backend\requirements.txt
 
 ## 5. Start the backend
 
-In the same terminal, run:
-
 ```powershell
 uvicorn backend.main:app --reload
 ```
 
-Keep this terminal open. On the first run, the app embeds the supplied UHV material. This may take a little time. You should see a message such as `Indexed ... UHV chunks.`
+Keep this terminal open.
 
 Backend API documentation: http://127.0.0.1:8000/docs
 
 ## 6. Open the chatbot
 
-Open a second VS Code terminal (keep the backend terminal running):
+Open a second VS Code terminal:
 
 ```powershell
 cd frontend
@@ -82,8 +94,6 @@ Open this address in Chrome:
 
 http://127.0.0.1:5500
 
-You now have the UHV chatbot running locally.
-
 ## 7. Add your own UHV materials
 
 Use the **POST /api/upload** endpoint at http://127.0.0.1:8000/docs.
@@ -93,60 +103,49 @@ Use the **POST /api/upload** endpoint at http://127.0.0.1:8000/docs.
 3. Choose a searchable PDF, DOCX, TXT or MD file.
 4. Click **Execute**.
 
-Or copy text/PDF/DOCX files into `knowledge_base`, then call **POST /api/reindex** in `/docs` to rebuild the index.
+Or copy materials into `knowledge_base` and use **POST /api/reindex**.
 
-Note: scanned/image-only PDFs need OCR before their text can be indexed. Use trusted UHV course materials and make sure you have permission to use them.
+Note: Scanned/image-only PDFs need OCR before their text can be indexed.
 
-## 8. Collaborate with your friend using GitHub
+## 8. Collaborate using GitHub
 
-Create a new GitHub repository, then in the VS Code terminal at the project root:
+Both collaborators should work with the same GitHub repository.
+
+Your friend can push changes:
 
 ```powershell
-git init
 git add .
-git commit -m "Initial UHV RAG chatbot"
-git branch -M main
-git remote add origin https://github.com/YOUR-USERNAME/YOUR-REPOSITORY.git
-git push -u origin main
+git commit -m "Updated project"
+git push
 ```
 
-Your friend can clone it:
+You can receive the latest changes:
 
 ```powershell
-git clone https://github.com/YOUR-USERNAME/YOUR-REPOSITORY.git
+git pull origin main
 ```
 
-Both of you should create your own `.venv` and install requirements. Do **not** commit `.venv`, private documents, API keys, or large generated vector stores. This project runs on each person's computer; GitHub shares the code, not your Ollama installation or running local model.
+Each collaborator should create their own `.venv` and install the requirements. Do not commit `.venv`, private documents, API keys or large generated vector stores.
 
 ## 9. Project structure
 
 ```text
 UHV-AI-Chatbot/
 ├── backend/
-│   ├── main.py              # FastAPI, RAG, Ollama calls and upload API
+│   ├── main.py
 │   ├── requirements.txt
-│   └── data/                # generated vector index (ignored by Git)
+│   └── data/
 ├── frontend/
-│   ├── index.html           # chatbot screen
-│   ├── style.css            # responsive UI and themes
-│   └── app.js               # chat, language, voice and theme controls
+│   ├── index.html
+│   ├── style.css
+│   └── app.js
 ├── knowledge_base/
 │   └── uhv_sample_material.txt
 ├── .gitignore
 └── README.md
 ```
 
-## 10. Troubleshooting
-
-- **Ollama is not running:** open the Ollama desktop app, then try `ollama list`.
-- **Model not found:** run the two `ollama pull` commands above.
-- **PowerShell says `uvicorn` is not recognized:** activate `.venv` and run `python -m uvicorn backend.main:app --reload`.
-- **Port 8000 is busy:** use `python -m uvicorn backend.main:app --reload --port 8001`, then change `API` in `frontend/app.js` to `http://127.0.0.1:8001`.
-- **First launch is slow:** embedding all knowledge chunks takes time. Wait for the `Indexed ...` message.
-- **Answers are too restrictive:** add more relevant UHV source material. Do not lower the relevance threshold blindly; that can cause unrelated questions to be answered.
-- **Tamil/Tanglish retrieval quality:** BGE-M3 is multilingual, but retrieval still depends on the quality and language coverage of your notes. Add Tamil/Hindi explanations or a glossary to the knowledge base if needed.
-
-## How the RAG flow works
+## 10. How the RAG flow works
 
 ```text
 Student question
@@ -155,7 +154,7 @@ Multilingual embedding (BGE-M3)
       ↓
 Find the closest UHV text chunks
       ↓
-Relevance check (reject unrelated questions)
+Relevance check
       ↓
 Send retrieved UHV context + question to Qwen
       ↓
@@ -165,6 +164,6 @@ Answer in the selected language
 ## Important project notes
 
 - This is a local prototype, not a production-secured public service.
-- The initial knowledge base is extracted from the sample HTML you supplied. It is not a complete UHV textbook; the supplied file's knowledge text covers selected topics and chapters.
-- The UHV-only filter is a practical relevance gate, not a perfect classifier. Test it with both relevant and unrelated questions.
-- Personality and behaviour answers are educational interpretations using UHV concepts, not psychological diagnoses.
+- The initial knowledge base contains selected UHV topics, not necessarily a complete UHV textbook.
+- Test the UHV-only relevance filter with both relevant and unrelated questions.
+- Answers are educational interpretations using UHV concepts, not psychological diagnoses.
